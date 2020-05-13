@@ -1,4 +1,4 @@
-# UK LSST Science Platform Documentation
+## UK LSST Science Platform 
 
 The following contains a brief description of the main components of the LSST Science Platform, along with links to access their instances in our first prototype.
 
