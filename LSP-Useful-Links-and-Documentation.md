@@ -13,7 +13,8 @@ The following contains a set of useful links to get started with using the LSST 
 ## Firefly 
 
 * Suit Demos: https://confluence.lsstcorp.org/display/DM/SUIT+demos
-* LSST Github project: https://github.com/lsst/suit
+* LSST Github Suit project: https://github.com/lsst/suit
+* IPAC Firefly Github project: https://github.com/Caltech-IPAC/firefly
 * SUIT Release process: https://confluence.lsstcorp.org/display/DM/Proposed+SUIT+and+related+release+processes
 
 
