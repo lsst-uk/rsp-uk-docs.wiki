@@ -17,9 +17,7 @@ https://help.github.com/en/github/setting-up-and-managing-your-github-user-accou
 * Point your browser to: http://192.41.108.30/nublado/
 
 
-* You should now be able to login to JHub ("Sign in with Github" button)
-
-Make sure to authorize the OAuth Application, after which you should be taken to the Image spawn page.
+* You should now be able to login to JHub ("Sign in with Github" button) <br/>Make sure to authorize the OAuth Application, after which you should be taken to the Image spawn page.
 
 
 * Click the "Start" button (you can leave the default options to start with), after which you will be taken to the JupyterLab environment.
