@@ -1,6 +1,6 @@
 The following describes a list of known issues that should be expected when accessing the existing version of the LSST:UK LSP Prototype Services:
 
-* ** Default TAP Service not valid **<br/>
+* **Default TAP Service not valid**<br/>
 When first visiting the Firefly page, we see an error: <br/>
 `Error:`
 `Failed to get schemas for https://lsst-lsp-stable.ncsa.illinois.edu/api/tap: Retrieval timed out`
