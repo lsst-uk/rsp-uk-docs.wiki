@@ -9,3 +9,4 @@ When first visiting the Firefly page, we see an error: <br/>
 <br/> This is most likely due to the Firefly/SUIT docker image, which defaults to an invalid version of the LSST TAP service.
 
 ### Nublado (JupyterHub)
+* **Example Notebooks don't work**<br/>
