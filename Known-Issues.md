@@ -1,5 +1,7 @@
 The following describes a list of known issues that should be expected when accessing the existing version of the LSST:UK LSP Prototype Services:
 
+Firefly 
+
 * **Default TAP Service not valid**<br/>
 When first visiting the Firefly page, we see an error: <br/>
 `Error:`
