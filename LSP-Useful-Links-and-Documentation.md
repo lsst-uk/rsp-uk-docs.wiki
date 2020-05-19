@@ -2,6 +2,9 @@ The following contains a set of useful links to get started with using the LSST 
 
 ***
 
+## General LSP documentation
+* LSP Vision Document: https://lse-319.lsst.io/
+
 ## Nublado (JupyterHub)
 
 * LSP Notebooks, Getting Started: https://nb.lsst.io/getting-started/notebook-demo.html
