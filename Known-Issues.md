@@ -12,9 +12,9 @@ When first visiting the Firefly page, we see an error: <br/>
 i.e. http://tap.roe.ac.uk/osa doesn't work but http://tap.roe.ac.uk/osa/ does
 
 * **Single Table Search around object name doesn't work on WFAU TAP Services** <br/>
-Reason is that the query that is generated contains ADQL Geometry, which we do not support, (e.g.
-SELECT * FROM ATLASDR1.atlasSource WHERE CONTAINS(POINT('ICRS', ra, dec),CIRCLE('ICRS', 148.88822109, 69.0652947, 0.002777777777777778))=1)
-SELECT * FROM ATLASDR1.atlasSource WHERE CONTAINS(POINT('ICRS', ra, dec),CIRCLE('ICRS', 148.88822109, 69.0652947, 0.002777777777777778))=1
+Reason is that the query that is generated contains ADQL Geometry, which we do not support, e.g.
+`SELECT * FROM ATLASDR1.atlasSource WHERE CONTAINS(POINT('ICRS', ra, dec),CIRCLE('ICRS', 148.88822109, 69.0652947, 0.002777777777777778))=1)`
+
 
 ### Nublado (JupyterHub)
 * **Example Notebooks don't work**<br/>
