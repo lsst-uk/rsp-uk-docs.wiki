@@ -5,17 +5,17 @@ The following contains a brief description of the main components of the LSST Sc
 ***
 
 * **Landing page** <br/> A simple web page to help users navigate to the different aspects of
-the Science Platform <br/>http://192.41.108.30
+the Science Platform <br/>
 <br/>
 
 * **Nublado** <br/> A customized JupyterHub system to allow users to run notebooks next to
-the data <br/> http://192.41.108.30/nublado/
+the data <br/>
 <br/>
 
-* **Firefly** <br/> An instance of the IPAC portal for in-browser data visualization <br/>http://192.41.108.30/firefly/suit/
+* **Firefly** <br/> An instance of the IPAC portal for in-browser data visualization <br/>
 <br/>
 
-* **CADC’s TAP service** <br/> An IVOA TAP service for QServ <br/> http://192.41.108.30/tap/
+* **CADC’s TAP service** <br/> An IVOA TAP service for QServ <br/> 
 <br/>
 
 * **Fileserver**  <br/> An NFS fileserver for persistent storage of notebooks and user data <br/>(No link available)
