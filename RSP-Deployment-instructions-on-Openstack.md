@@ -31,6 +31,7 @@ Rancher will provide the Docker run commands that will have to be run on each no
     
    `pushd lsp-deploy/installer`
 
+For the official Rubin rsp-deploy scripts use: https://github.com/lsst-sqre/phalanx instead.
 
 <br/>
 
