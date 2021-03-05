@@ -183,11 +183,11 @@ In the install.sh script:
 
 Change this:
 
-`GIT_BRANCH=${GITHUB_HEAD_REF:-`git branch --show-current`}`
+GIT_BRANCH=${GITHUB_HEAD_REF:-`git branch --show-current`}
 
 To:
 
-`GIT_BRANCH=${GITHUB_HEAD_REF:-`git name-rev --name-only HEAD`}`
+GIT_BRANCH=${GITHUB_HEAD_REF:-`git name-rev --name-only HEAD`}
 
 
 <br/>
