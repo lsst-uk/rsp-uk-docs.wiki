@@ -11,7 +11,9 @@ The cause seems to be that the "--show-current" parameter is not known in the ve
 * **Default TAP Service not working**<br/>
 When first visiting the Firefly page, we see an error: <br/>
 `Error:`
-`Failed to get schemas for https://rspdev.ddns.net/api/tap: IO problem`
+`Failed to get schemas for https://rspdev.ddns.net/api/tap: IO problem` <br/>
+Exception in Firefly logs: <br/>
+`javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target`
 
 * **"nul null" where username would be expected to appear**<br/>
 
