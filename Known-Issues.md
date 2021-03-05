@@ -1,4 +1,4 @@
-The following describes a list of known issues that should be expected when accessing the existing version of the LSST:UK LSP Prototype Services:
+The following describes a list of known issues that we've found when deploying the current version of the Rubin Science Platform Prototype Services:
 
 ### RSP Installer
 * **Installer produces an exception:** <br/>
