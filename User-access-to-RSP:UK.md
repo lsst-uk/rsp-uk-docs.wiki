@@ -21,7 +21,7 @@ https://github.com/stvoutsin/lsp-deploy/blob/master/services/gafaelfawr/values-r
 
 Once these are already setup and the RSP deploy is configured to use them, if a new user requests access we have to:
 
-* Add them to the Github Org & Team we created.
+* Add them to the Github Org & Team we created. (They need to accept membership before they are able to access the RSP)
 * They accept access to Github OAuth App. (Appears when trying to access Nublado or Firefly)  
 
 
