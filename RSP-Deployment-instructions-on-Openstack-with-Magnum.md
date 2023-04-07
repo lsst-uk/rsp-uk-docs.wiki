@@ -96,6 +96,7 @@ _Note: We need to ensure that the IP address that we will point the Load Balance
 
 _i.e. see: https://github.com/lsst-uk/phalanx/blob/upgrade/roe-env-202304/applications/ingress-nginx/values-roe.yaml_
 
+_Exit the Ansibler container_
 
 exit
 
