@@ -102,12 +102,14 @@ exit
 
 First make sure we have exited the ansibler-container.
 After clone the phlx-installer on the admin node
+
 _user@admin-node_
 
     git clone https://github.com/stvoutsin/phlx-installer
 
 
 ## Copy files from Kubernetes master node
+
 _user@admin-node_
 
 	> /etc/kubernetes/admin.conf -> phlx-installer/kube/config
@@ -117,12 +119,14 @@ _user@admin-node_
 
 
 ## Build installer
+
 _user@admin-node_
 
     sudo docker build phlx-installer/ --tag installer
 
 
 ## Create ENVIRONMENT vars for the required deployment params:
+
 _user@admin-node_
 
     export VAULT_TOKEN=YOUR_VAULT_TOKEN
