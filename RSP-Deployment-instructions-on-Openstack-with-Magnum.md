@@ -4,6 +4,10 @@ Assumptions:
  - We are running on an (admin) node with Docker installed
  - The floating IP that our configuration uses as the LoadBalancer is available (192.41.122.16 for our production service)
 
+_Phalanx configuration for latest version used for the RSP:UK can be found here:_
+
+_https://github.com/lsst-uk/phalanx/tree/upgrade/roe-env-202304_
+
 ## Setup your clouds configuration file 
 _user@admin-node_
 
