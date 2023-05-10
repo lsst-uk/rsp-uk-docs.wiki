@@ -54,7 +54,7 @@ If you haven't already, optionally create template ..
 
     pushd phlx-installer/scripts/openstack/
   
-        ./create_template.sh stv-template-large
+        ./create-magnum-cluster.sh stv-template-large
     
     popd
 
