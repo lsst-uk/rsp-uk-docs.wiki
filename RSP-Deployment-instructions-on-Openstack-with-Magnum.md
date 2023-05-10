@@ -54,7 +54,7 @@ If you haven't already, optionally create template ..
 
     pushd phlx-installer/scripts/openstack/
   
-        ./create-magnum-cluster.sh stv-template-large
+        ./create-magnum-template.sh stv-template-large
     
     popd
 
@@ -76,7 +76,7 @@ _root@ansibler-iris_
 
     pushd phlx-installer/scripts/openstack/
     
-        ./create_cluster.sh stv-rsp-prod-blue
+        ./create-magnum-cluster.sh stv-rsp-prod-blue
     
     popd
 
