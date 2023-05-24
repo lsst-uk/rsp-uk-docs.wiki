@@ -96,6 +96,12 @@ _Note: We need to ensure that the IP address that we will point the Load Balance
 
 _i.e. see: https://github.com/lsst-uk/phalanx/blob/upgrade/roe-env-202304/applications/ingress-nginx/values-roe.yaml_
 
+# Copy the kube config for the cluster
+
+       openstack coe cluster config ${cluster-name}
+
+This will create a copy under this directory, named config. Grab a copy of that
+
 _Exit the Ansibler container_
 
 exit
@@ -113,14 +119,11 @@ _user@admin-node_
     git clone https://github.com/stvoutsin/phlx-installer
 
 
-## Copy files from Kubernetes master node
+## Copy the kube config from the previous step
 
 _user@admin-node_
 
-	> /etc/kubernetes/admin.conf -> phlx-installer/kube/config
-	> /etc/kubernetes/certs/ca.crt -> phlx-installer/certs/ca.crt
-	> /etc/kubernetes/certs/admin.key -> phlx-installer/certs/admin.key
-	> /etc/kubernetes/certs/admin.crt -> phlx-installer/certs/admin.crt
+	> Copy into: phlx-installer/kube/config
 
 
 ## Build installer
