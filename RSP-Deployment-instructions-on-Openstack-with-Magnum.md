@@ -6,7 +6,7 @@ Assumptions:
 
 _Phalanx configuration for latest version used for the RSP:UK can be found here:_
 
-_https://github.com/lsst-uk/phalanx/tree/upgrade/roe-env-202304_
+_https://github.com/lsst-uk/phalanx_
 
 ## Setup your clouds configuration file 
 _user@admin-node_
