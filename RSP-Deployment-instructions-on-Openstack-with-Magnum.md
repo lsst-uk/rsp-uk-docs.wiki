@@ -42,7 +42,7 @@ _root@ansibler-iris_
     source /etc/openstack/RSP-openrc.sh 
  
 ## Clone Phalanx installer
-_user@admin-node_
+_root@ansibler-iris_
 
     git clone https://github.com/stvoutsin/phlx-installer
 
