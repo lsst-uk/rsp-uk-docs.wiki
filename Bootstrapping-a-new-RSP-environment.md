@@ -180,20 +180,9 @@ Here auth needs to be the auth token you can get from Docker
          		}
 	        }
     }
-
-Create config file with Openstack S3 account credentials:
-
-    nano google_creds.json  
-    {
-       "AWS_ACCESS_KEY_ID": "..",
-       "AWS_SECRET_ACCESS_KEY": "...",
-    }
-
-We are not using Amazon, but for those values we need to get the equivalent ID & Key from Openstack. For this you will have to generate new Application credentials for accessing Swift/S3.
-
-
 Write the following empty files
 
+    echo "{}" > google_creds.json  
     echo "{}" > aws-credentials.ini
     echo "{}" > butler-gcs-idf-creds.json
     echo "{}" > postgres-credentials.txt
@@ -266,6 +255,21 @@ Also copy over the tls.key & tls.pub from the certificates we created in step 6 
     [ingress-nginx tls.crt] (Certificate chain)
     > /path/tls.pub   
     Key from Certificate we created in earlier step
+
+#### Manual step required:
+Because we are using Openstack S3, instead of GCS there is a manual step required here, to enable this for the TAP service results.
+
+We have to manully modify the file generated under secrets/tap to look like this:
+
+{
+  "AWS_ACCESS_KEY_ID": "OPENSTACK_ID_HERE",
+  "AWS_SECRET_ACCESS_KEY": "OPENSTACK_KEY_HERE",
+  "google_creds.json": "EMPTY\n"
+}
+
+For this you will have to generate new Application credentials for accessing Swift/S3 and set the according values there.
+
+
 #### Write secrets to Vault service
 
     export VAULT_ADDR=http://vault.lsst.ac.uk
