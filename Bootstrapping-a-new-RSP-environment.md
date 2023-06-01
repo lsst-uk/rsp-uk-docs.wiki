@@ -118,7 +118,7 @@ For the RSP-test, used the https://github.com/organizations/LSP-UK/ Organization
  Navigate to: https://kbs-ddi.is.ed.ac.uk/
  DNS / Zones (lsst.ac.uk) / + (Add new DNS RR)
 
-       RR Type: AA
+       RR Type: A
        Complete name: rsp-test.lsst.ac.uk
        TTL: 3600
        IP: 192.41.122.208
