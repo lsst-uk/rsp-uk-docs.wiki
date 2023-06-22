@@ -20,11 +20,54 @@ For the "rsptest" environment, this was done by Gareth
 The roe environment (rsp.lsst.ac.uk) at this moment uses the Rubin team Vault service: https://vault.lsst.codes 
 The rsp-test environment uses the UK Vault service  http://vault.lsst.ac.uk
 
+***
+
+## Step 2.
+
+### Create NFS server 
 
 ***
 
+## Step 3.
+ 
+### Create DNS record that we'll be using (rsp-test.lsst.ac.uk)
 
-## Step 2.
+ Navigate to: https://kbs-ddi.is.ed.ac.uk/
+ DNS / Zones (lsst.ac.uk) / + (Add new DNS RR)
+
+       RR Type: A
+       Complete name: rsp-test.lsst.ac.uk
+       TTL: 3600
+       IP: 192.41.122.208
+
+ Note: The IP needs to existing in the available Floating IPs in the Openstack RSP project.
+
+***
+   
+
+## Step 4.
+
+### Create OAUth app in github 
+
+(see: https://github.com/organizations/LSP-UK/settings/applications/2127709)
+
+For the RSP-test, used the https://github.com/organizations/LSP-UK/ Organization
+
+ Settings > Developer Settings > New OAuth App
+
+
+       Application Name:            rsp-test
+       Homepage URL:                https://rsp-test.lsst.ac.uk
+       Authorization callback URL:  https://rsp-test.lsst.ac.uk
+
+       Client ID:  Client_ID
+       Client secret: (Generate a new client Secret) 
+   
+   Note the Client ID & Client Secret, they will be needed later
+    
+***
+
+## Step 5.
 
 ### Create fork of phalanx - Create configs for new environment
 
@@ -87,47 +130,8 @@ Clone phalanx repo:
            git push
 
 ***
-
-
-## Step 3.
-
-### Create OAUth app in github 
-
-(see: https://github.com/organizations/LSP-UK/settings/applications/2127709)
-
-For the RSP-test, used the https://github.com/organizations/LSP-UK/ Organization
-
- Settings > Developer Settings > New OAuth App
-
-
-       Application Name:            rsp-test
-       Homepage URL:                https://rsp-test.lsst.ac.uk
-       Authorization callback URL:  https://rsp-test.lsst.ac.uk
-
-       Client ID:  Client_ID
-       Client secret: (Generate a new client Secret) 
    
-   Note the Client ID & Client Secret, they will be needed later
-    
-***
-
-## Step 4.
- 
-### Create DNS record that we'll be using (rsp-test.lsst.ac.uk)
-
- Navigate to: https://kbs-ddi.is.ed.ac.uk/
- DNS / Zones (lsst.ac.uk) / + (Add new DNS RR)
-
-       RR Type: A
-       Complete name: rsp-test.lsst.ac.uk
-       TTL: 3600
-       IP: 192.41.122.208
-
- Note: The IP needs to existing in the available Floating IPs in the Openstack RSP project.
-
-***
-      
-## Step 5
+## Step 6.
 
 ### Setup Object Store container in Openstack 
 
@@ -144,7 +148,7 @@ Set to publicly accessible:
 ***
 
 
-## Step 6.
+## Step 7.
 
 ### Generate SSL certificate for DNS record, pass it into secrets
 
@@ -158,7 +162,7 @@ Brief Description:
 
 ***
 
-## Step 7.
+## Step 8.
 
 ### Generate Secrets and push to Vault service
 
@@ -278,7 +282,7 @@ For this you will have to generate new Application credentials for accessing Swi
 
 ***
 
-## Step 8.
+## Step 9.
 
 ### Create Kubernetes cluster
 
@@ -287,7 +291,7 @@ https://github.com/lsst-uk/rsp-uk-docs/wiki/RSP-Deployment-instructions-on-Opens
 ***
 
 
-## Step 9.
+## Step 10.
 
 ### Install the RSP
 
