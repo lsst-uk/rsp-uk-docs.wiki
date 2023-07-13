@@ -264,14 +264,23 @@ Also copy over the tls.key & tls.pub from the certificates we created in step 6 
 Because we are using Openstack S3, instead of GCS there is a manual step required here, to enable this for the TAP service results.
 
 We have to manully modify the file generated under secrets/tap to look like this:
-
+```
 {
-  "AWS_ACCESS_KEY_ID": "OPENSTACK_ID_HERE",
-  "AWS_SECRET_ACCESS_KEY": "OPENSTACK_KEY_HERE",
+  "AWS_ACCESS_KEY_ID": "<Access>",
+  "AWS_SECRET_ACCESS_KEY": "<Secret>",
   "google_creds.json": "EMPTY\n"
 }
+```
 
-For this you will have to generate new Application credentials for accessing Swift/S3 and set the according values there.
+For this you will have to generate new Application credentials for accessing Swift/S3 and set the according values there. e.g.:
+```
+$ openstack ec2 credentials create
+$ openstack ec2 credentials list
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+| Access                           | Secret                           | Project ID                       | User ID                          |
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+| 01234567890abcdef01234567890abcd | ef01234567890abcdef01234567890ab | 5b5102968e5347ad89676ae42a5510df | 3393434ef6ce337a8cd16a0d8201add3 |
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+
 
 
 #### Write secrets to Vault service
