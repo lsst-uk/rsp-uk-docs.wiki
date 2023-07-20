@@ -26,7 +26,7 @@ The rsp-test environment uses the UK Vault service  http://vault.lsst.ac.uk
 
 ### Create NFS server 
 
-***
+See: https://lsst-uk.atlassian.net/wiki/spaces/LUSC/pages/3199270914/RSP+NFS+Server
 
 ## Step 3.
  
