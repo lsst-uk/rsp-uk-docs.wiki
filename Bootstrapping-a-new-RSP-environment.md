@@ -173,17 +173,25 @@ Brief Description:
 
 Create Docker config to for pulling / pushing Docker images
 
-Here auth needs to be the auth token you can get from Docker
+Here auth needs to be the auth token you can get from Docker. If necessary you can do this as follows:
+- Log in to https://hub.docker.com
+- Go to your account settings, then security (https://hub.docker.com/settings/security)
+- Click on "new access token", give it a name and "generate"
+- Make a note of the access token
+- Convert it to a base64 encoded string, for example if your docker username is `fred` and you got the token `dckr_pat_v-MNbFBIFAZP5pgNxPOAEshQWa1` then you'd do: `echo -n "fred:dckr_pat_v-MNbFBIFAZP5pgNxPOAEshQWa1" | base64` and get a string like `ZnJlZDpkY2tyX3BhdF92LU1OYkZCSUZBWlA1cGdOeFBPQUVzaFFXYTE=`
 
+```
     nano ~/.docker/config.json 
 
     {
         	"auths": {
 	        	"https://index.docker.io/v1/": {
-		        	"auth": ".."
+		        	"auth": "ZnJlZDpkY2tyX3BhdF92LU1OYkZCSUZBWlA1cGdOeFBPQUVzaFFXYTE="
          		}
 	        }
     }
+```
+
 Write the following empty files
 
     echo "{}" > google_creds.json  
