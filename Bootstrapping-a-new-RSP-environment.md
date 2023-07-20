@@ -49,7 +49,7 @@ See: https://lsst-uk.atlassian.net/wiki/spaces/LUSC/pages/3199270914/RSP+NFS+Ser
 
 ### Create OAUth app in github 
 
-(see: https://github.com/organizations/LSP-UK/settings/applications/2127709)
+(see: https://github.com/organizations/LSP-UK/settings/applications/2212097)
 
 For the RSP-test, used the https://github.com/organizations/LSP-UK/ Organization
 
@@ -58,7 +58,7 @@ For the RSP-test, used the https://github.com/organizations/LSP-UK/ Organization
 
        Application Name:            rsp-test
        Homepage URL:                https://rsp-test.lsst.ac.uk
-       Authorization callback URL:  https://rsp-test.lsst.ac.uk
+       Authorization callback URL:  https://rsp-test.lsst.ac.uk/login
 
        Client ID:  Client_ID
        Client secret: (Generate a new client Secret) 
