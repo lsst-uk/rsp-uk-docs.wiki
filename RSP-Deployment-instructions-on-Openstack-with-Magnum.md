@@ -153,8 +153,8 @@ _user@admin-node_
 	  --env REPO=${REPO:?}  \
 	  --env VAULT_TOKEN=${VAULT_TOKEN:?}  \
 	  --env BRANCH=${BRANCH:?}  \
-          --env ENVIRONMENT=${ENVIRONMENT:?}     \
-          --env VAULT_TOKEN_LEASE_DURATION=${VAULT_TOKEN_LEASE_DURATION:?} \
+	  --env ENVIRONMENT=${ENVIRONMENT:?}     \
+	  --env VAULT_TOKEN_LEASE_DURATION=${VAULT_TOKEN_LEASE_DURATION:?} \
 	  --volume ${CUR_DIRECTORY:?}"/phlx-installer/certs:/etc/kubernetes/certs"  \
 	  --volume ${CUR_DIRECTORY:?}"/phlx-installer/kube/config:/root/.kube/config" \
 	  --volume ${CUR_DIRECTORY:?}"/phlx-installer/scripts/install.sh:/root/install.sh"  \
