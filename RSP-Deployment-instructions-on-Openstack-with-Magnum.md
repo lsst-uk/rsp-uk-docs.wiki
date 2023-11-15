@@ -162,14 +162,31 @@ _user@admin-node_
 	  installer
 
 
-_Note, Ensure that the Nodes listed in the Openstack Load Balancer pool that was created, each have a replica of the Nginx Controller running_
+## Setup Amphora LoadBalancer Healthchecker
 
 _The load balancer pool can be found in the horizon dashboard, or using the openstack client_
 
-To get list of nginx ingress controllers currently running:
+Navigate to the dynamically created load balancer (named something like: [kube_service_065a6815-cea1-42c9-b825-bee91c6b3591_ingress-nginx_ingress-nginx-controller).
 
-    kubectl  get pods -o wide -n ingress-nginx
+Change pool TCP_443_pool, create Health Monitor:
 
+* Delay: 5
+* Timeout: 5
+* Max Retries: 3
+* Max Retries Down: 3
+* HTTP Method: GET
+* URL Path: /
+* Expected Codes: 400 
+
+Change pool TCP_80_pool, create Health Monitor:
+
+* Delay: 5
+* Timeout: 5
+* Max Retries: 3
+* Max Retries Down: 3
+* HTTP Method: GET
+* URL Path: /
+* Expected Codes: 404 
 
 ## _Installation Completed_
 
