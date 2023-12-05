@@ -138,6 +138,7 @@ _user@admin-node_
 _user@admin-node_
 
     export VAULT_TOKEN=YOUR_VAULT_TOKEN
+    export VAULT_ADDR=YOUR_VAULT_ADDR
     export REPO=YOUR_PHALANX_REPO
     export BRANCH=YOUR_PHALANX_BRANCH
     export ENVIRONMENT=YOUR_PHALANX_ENVIRONMENT
