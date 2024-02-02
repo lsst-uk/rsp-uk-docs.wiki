@@ -14,7 +14,7 @@ We'll assume that the RSP being deployed is going to be hosted at `myrsp.lsst.ac
 
 Example of an NS record in DDI (get the value to use for the DNS server from the NS records in the Route53 zone).
 
-3. In DDI, create a CNAME from _acme-challenge.myrsp.lsst.ac.uk to _acme-challenge.tls.myrsp.lsst.ac.uk
+3. In DDI, create a CNAME from `_acme-challenge.myrsp.lsst.ac.uk` to `_acme-challenge.tls.myrsp.lsst.ac.uk`
 4. Create a new IAM user and attach an inline IAM policy as per the Phalanx documentation.
 5. Create an access key for that user. Make a note of the access key and secret key pair.
 
