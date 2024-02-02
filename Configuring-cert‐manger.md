@@ -18,8 +18,8 @@ Example of an NS record in DDI (get the value to use for the DNS server from the
 5. Create an access key for that user. Make a note of the access key and secret key pair.
 
 ## Values files
-1. In `environments/values-myrsp.yaml`, `applications.cert-manager` and `applications.squareone` must be set to `true`.
-2. `applications/cert-manager/values-myrsp.yaml` should look something like this:
+6. In `environments/values-myrsp.yaml`, `applications.cert-manager` and `applications.squareone` must be set to `true`.
+7. `applications/cert-manager/values-myrsp.yaml` should look something like this:
 ```
 config:
   email: "admin@example.com"
@@ -27,5 +27,18 @@ config:
     awsAccessKeyId: "ABHBP3AEHBF42TWOTL8"
     hostedZone: "Z0567328105IEHEMIXLCO"
 ```
-3. In `applications/ingress-nginx/values-myrsp.yaml`, set `vaultCertificate.enabled` to `false` (the default).
-4. In `applications/squareone/values-myrsp.yaml`, set `ingress.tls` to `true` (the default).
+8. In `applications/ingress-nginx/values-myrsp.yaml`, set `vaultCertificate.enabled` to `false` (the default).
+9. In `applications/squareone/values-myrsp.yaml`, set `ingress.tls` to `true` (the default).
+
+## Secrets
+10. When generating secrets, create an `aws-credentials.ini` that looks like this:
+```
+{
+  data:
+    aws-access-key-id: "ABHBP3AEHBF42TWOTL8"
+    aws-secret-access-key: "5efa186a1aa0ed7424ea3d500134436d135a5954"
+}
+```
+This should create a secret in vault under `secret/k8s_operator/myrsp/cert-manager` with the key `aws-secret-access-key`.
+
+From this point on proceed with the Phalanx deployment as normal.
