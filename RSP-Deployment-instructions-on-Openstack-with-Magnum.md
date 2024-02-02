@@ -76,7 +76,7 @@ _root@ansibler-iris_
 
     pushd phlx-installer/scripts/openstack/
     
-        ./create-magnum-cluster.sh stv-rsp-prod-blue
+        ./create-magnum-cluster.sh stv-rsp-prod-blue stv-amphora-nova
     
     popd
 
