@@ -155,8 +155,8 @@ _user@admin-node_
 	 --env REPO=${REPO:?}  \
 	 --env VAULT_ADDR=${VAULT_ADDR:?}  \
 	 --env VAULT_ROLE_ID=${VAULT_ROLE_ID:?}  \
-	 --env VAULT_SECRET_ID=${VAULT_SECRET_ID:?}  \
-	 --env VAULT_SECRET_ID=${VAULT_SECRET_ID:?}  \	 --env BRANCH=${BRANCH:?}  \
+	 --env VAULT_SECRET_ID=${VAULT_SECRET_ID:?}  \	 
+         --env BRANCH=${BRANCH:?}  \
 	 --env ENVIRONMENT=${ENVIRONMENT:?}     \
 	 --volume ${CUR_DIRECTORY:?}"/phlx-installer/certs:/etc/kubernetes/certs"  \
 	 --volume ${CUR_DIRECTORY:?}"/phlx-installer/kube/config:/root/.kube/config" \
