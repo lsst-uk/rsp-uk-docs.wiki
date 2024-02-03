@@ -149,13 +149,13 @@ _user@admin-node_
 ## Run Docker install for the RSP:
 _user@admin-node_
 
- 	 sudo docker run   \
+	 sudo docker run   \
 	   -it  \
 	   --hostname installer  \
 	   --env REPO=${REPO:?}  \
 	   --env VAULT_ADDR=${VAULT_ADDR:?}  \
+	   --env VAULT_SECRET_ID=${VAULT_SECRET_ID:?}  \
 	   --env VAULT_ROLE_ID=${VAULT_ROLE_ID:?}  \
-	   --env VAULT_SECRET_ID=${VAULT_SECRET_ID:?}  \	 
 	   --env BRANCH=${BRANCH:?}  \
 	   --env ENVIRONMENT=${ENVIRONMENT:?}     \
 	   --volume ${CUR_DIRECTORY:?}"/phlx-installer/certs:/etc/kubernetes/certs"  \
@@ -163,7 +163,6 @@ _user@admin-node_
 	   --volume ${CUR_DIRECTORY:?}"/phlx-installer/scripts/install.sh:/root/install.sh"  \
 	   --volume ${CUR_DIRECTORY:?}"/phlx-installer/scripts/helper.sh:/root/helper.sh" \
 	   installer
-
 
 ## Setup Amphora LoadBalancer Healthchecker
 
