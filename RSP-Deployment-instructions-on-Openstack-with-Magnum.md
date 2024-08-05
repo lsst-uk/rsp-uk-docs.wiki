@@ -19,7 +19,9 @@ _user@admin-node_
 
 Placed under ${HOME:?}/RSP-openrc.sh or elsewhere (but note that the ansibler container path below should then change)
 
-## Run the ansibler container (Includes openstack client)
+## Deploy a K8s cluster (Magnum/Heat method)
+
+### Run the ansibler container (Includes openstack client)
 _user@admin-node_
 
 `clientname=ansibler-iris`
@@ -36,18 +38,18 @@ _user@admin-node_
         bash
 
 
-## Run the OpenRC to load Openstack credentials
+### Run the OpenRC to load Openstack credentials
 _root@ansibler-iris_
 
     source /etc/openstack/RSP-openrc.sh 
  
-## Clone Phalanx installer
+### Clone Phalanx installer
 _root@ansibler-iris_
 
     git clone https://github.com/stvoutsin/phlx-installer
 
 
-## Optional / One-time step: Create Template
+### Optional / One-time step: Create Template
 _root@ansibler-iris_
 
 If you haven't already, optionally create template ..
@@ -68,7 +70,7 @@ The template we've setup and are using has the following attributes:
 	> boot_volume_size: 50
 
 
-## Create Cluster with Openstack Client / Magnum
+### Create Cluster with Openstack Client / Magnum
 
 Note: You may need to modify the parameters in create_cluster.sh (i.e. keypair, template name, number of worker nodes)
 
@@ -83,7 +85,7 @@ _root@ansibler-iris_
 
 _Wait until the cluster has been created_
 
-## Open ports 80, 443, 8443, 6379
+### Open ports 80, 443, 8443, 6379
 _root@ansibler-iris_
 
     pushd phlx-installer/scripts/openstack/
@@ -96,7 +98,7 @@ _Note: We need to ensure that the IP address that we will point the Load Balance
 
 _i.e. see: https://github.com/lsst-uk/phalanx/blob/upgrade/roe-env-202304/applications/ingress-nginx/values-roe.yaml_
 
-## Copy the kube config for the cluster
+### Copy the kube config for the cluster
 
        openstack coe cluster config ${cluster-name}
 
@@ -106,6 +108,37 @@ _Exit the Ansibler container_
 
 exit
 
+## Deploy a K8s cluster (Magnum/CAPI method)
+
+### Install clients
+_user@admin-node_
+
+    sudo snap install openstackclients
+    sudo snap install kubectl --classic
+
+### Create K8s cluster
+_user@admin-node_
+
+    openstack coe cluster template show -f yaml kubernetes-1-29-jammy
+    openstack coe cluster create --cluster-template kubernetes-1-29-jammy --master-count 1 --node-count 2 --keypair ${keypair} ${cluster-name}
+
+### Copy the kube config for the cluster
+_user@admin-node_
+
+    openstack coe cluster config ${cluster-name}
+
+### Open ports 80, 443, 8443, 6379
+
+Not sure whether this step is required. If so the commands are:
+
+    openstack security group rule create --ingress --protocol tcp --dst-port 80:80 --remote-ip 0.0.0.0/0 ${secgroup-controlplane}
+    openstack security group rule create --ingress --protocol tcp --dst-port 443:443 --remote-ip 0.0.0.0/0 ${secgroup-controlplane}
+    openstack security group rule create --ingress --protocol tcp --dst-port 8443:8443 --remote-ip 0.0.0.0/0 ${secgroup-controlplane}
+    openstack security group rule create --ingress --protocol tcp --dst-port 6379:6379 --remote-ip 0.0.0.0/0 ${secgroup-controlplane}
+    openstack security group rule create --ingress --protocol tcp --dst-port 80:80 --remote-ip 0.0.0.0/0 ${secgroup-worker}
+    openstack security group rule create --ingress --protocol tcp --dst-port 443:443 --remote-ip 0.0.0.0/0 ${secgroup-worker}
+    openstack security group rule create --ingress --protocol tcp --dst-port 8443:8443 --remote-ip 0.0.0.0/0 ${secgroup-worker}
+    openstack security group rule create --ingress --protocol tcp --dst-port 6379:6479 --remote-ip 0.0.0.0/0 ${secgroup-worker}
 
 ***
 
@@ -116,7 +149,7 @@ After clone the phlx-installer on the admin node
 
 _user@admin-node_
 
-    git clone https://github.com/stvoutsin/phlx-installer
+    git clone https://github.com/lsst-uk/phlx-installer
 
 
 ## Copy the kube config from the previous step
